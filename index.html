@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待辦清單 — Minimal Kanban</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="header-text">
+        <h1 class="app-title">待辦清單</h1>
+        <p id="today-date" class="today-date"></p>
+      </div>
+      <div class="header-meta">
+        <span id="remaining-count" class="remaining-count">尚餘 0 項未完成</span>
+        <button type="button" id="clear-completed-btn" class="clear-btn" hidden>清除 Done</button>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="新增任務與分類篩選">
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <input
+          type="text"
+          id="todo-input"
+          class="todo-input"
+          placeholder="新增一項待辦事項（將加入 To-do）..."
+          aria-label="任務內容"
+          maxlength="120"
+          required
+        >
+        <div class="form-controls">
+          <div class="category-selector" role="radiogroup" aria-label="選擇任務分類">
+            <label class="category-option">
+              <input type="radio" name="category" value="work" checked>
+              <span class="category-pill pill-work">工作</span>
+            </label>
+            <label class="category-option">
+              <input type="radio" name="category" value="life">
+              <span class="category-pill pill-life">生活</span>
+            </label>
+          </div>
+          <div class="priority-selector" role="radiogroup" aria-label="選擇優先程度">
+            <label class="priority-option">
+              <input type="radio" name="priority" value="high">
+              <span class="priority-pill pill-high">High</span>
+            </label>
+            <label class="priority-option">
+              <input type="radio" name="priority" value="medium" checked>
+              <span class="priority-pill pill-medium">Medium</span>
+            </label>
+            <label class="priority-option">
+              <input type="radio" name="priority" value="low">
+              <span class="priority-pill pill-low">Low</span>
+            </label>
+          </div>
+          <button type="submit" class="add-btn">新增</button>
+        </div>
+      </form>
+
+      <nav class="filter-bar" aria-label="任務分類篩選">
+        <button type="button" class="filter-tab active" data-filter="all">
+          全部 <span class="tab-count" id="count-all">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="work">
+          工作 <span class="tab-count" id="count-work">0</span>
+        </button>
+        <button type="button" class="filter-tab" data-filter="life">
+          生活 <span class="tab-count" id="count-life">0</span>
+        </button>
+      </nav>
+    </section>
+
+    <section class="kanban-board" aria-label="任務看板">
+      <div class="kanban-column" data-status="todo">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="status-dot dot-todo" aria-hidden="true"></span>
+            <h2 class="column-title">To-do</h2>
+          </div>
+          <span class="column-count" id="col-count-todo">0</span>
+        </div>
+        <div class="column-body" data-status="todo" aria-label="To-do 欄位">
+          <ul class="task-list" id="list-todo" data-status="todo"></ul>
+          <p class="column-empty" id="empty-todo">拖曳卡片至此或新增任務</p>
+        </div>
+      </div>
+
+      <div class="kanban-column" data-status="process">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="status-dot dot-process" aria-hidden="true"></span>
+            <h2 class="column-title">Process</h2>
+          </div>
+          <span class="column-count" id="col-count-process">0</span>
+        </div>
+        <div class="column-body" data-status="process" aria-label="Process 欄位">
+          <ul class="task-list" id="list-process" data-status="process"></ul>
+          <p class="column-empty" id="empty-process">拖曳進行中的任務至此</p>
+        </div>
+      </div>
+
+      <div class="kanban-column" data-status="done">
+        <div class="column-header">
+          <div class="column-title-group">
+            <span class="status-dot dot-done" aria-hidden="true"></span>
+            <h2 class="column-title">Done</h2>
+          </div>
+          <span class="column-count" id="col-count-done">0</span>
+        </div>
+        <div class="column-body" data-status="done" aria-label="Done 欄位">
+          <ul class="task-list" id="list-done" data-status="done"></ul>
+          <p class="column-empty" id="empty-done">拖曳已完成的任務至此</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
